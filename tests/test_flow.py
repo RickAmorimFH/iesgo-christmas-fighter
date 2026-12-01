@@ -1,12 +1,98 @@
-from pathlib import Path
-from playwright.sync_api import sync_playwright
 import json
-ROOT=Path(__file__).resolve().parents[1]
-with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);page=b.new_page(viewport={'width':1280,'height':800});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content((ROOT/'index.html').read_text().replace('<link rel="stylesheet" href="style.css">','<style>'+ (ROOT/'style.css').read_text()+'</style>').split('<script src=')[0]);page.evaluate('''()=>{const data={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=String(v)}})}''')
- for n in ['config','audio','art','combat']:page.add_script_tag(path=str(ROOT/'src'/f'{n}.js'))
- page.evaluate('''()=>{const Original=CF.Combat;CF.Combat=class extends Original{constructor(...args){super(...args);window.testFight=this}}}''');page.add_script_tag(path=str(ROOT/'src/game.js'))
- def click(name):page.get_by_role('button',name=name,exact=True).click()
- def inspect():return page.evaluate('CF.inspect()')
- def force(w,hp):page.evaluate('''([w,hp])=>{testFight.ready=0;testFight.p.hp=w?hp:0;testFight.e.hp=w?0:1000;testFight.update(.016)}''',[w,hp]);page.wait_for_function("CF.inspect().mode==='result'")
- assert page.get_by_role('button',name='REVANCHE / SUPER SANDIR').is_disabled();page.locator('#nickname').fill('QA NATH');click('INICIAR CAMPANHA');click('ENTRAR NA ARENA');force(True,430);click('PRÓXIMA BATALHA');assert inspect()['checkpoint']==830 and inspect()['stage']==1;click('ENTRAR NA ARENA');force(False,0);click('TENTAR NOVAMENTE');assert inspect()['combat']['player']['hp']==830 and inspect()['stage']==1 and inspect()['run']['losses']==1;force(True,780);click('PRÓXIMA BATALHA');assert inspect()['checkpoint']==1000 and inspect()['stage']==2;click('ENTRAR NA ARENA');force(True,510);click('VER RESULTADO FINAL');assert inspect()['unlocked'];assert inspect()['run']['beaten']==3;assert page.evaluate("CF.storage.get('ranking',[])[0].name")== 'QA NATH';click('SUPER SANDIR / REVANCHE');click('ACEITAR DESAFIO');click('ENTRAR NA ARENA');assert inspect()['stage']==3 and inspect()['combat']['enemy']['hp']==1450;force(True,250);click('VER RESULTADO FINAL');click('RANKING');assert page.get_by_text('QA NATH',exact=False).count()>=2;assert page.evaluate("CF.storage.get('ranking',[]).length")==2;assert not errors;print(json.dumps({'checks':['revanche inicialmente bloqueada','progressão fase 1 para 2','recuperação +400','derrota reinicia fase atual','limite de vida 1000','campanha 3 vitórias','desbloqueio super sandir','revanche 1450 HP','ranking grava duas entradas (armazenamento simulado)'],'errors':errors},ensure_ascii=False,indent=2));b.close()
+from tempfile import TemporaryDirectory
+
+from playwright.sync_api import sync_playwright
+
+from browser_support import CAPTURE_FIGHT, browser_options, button, static_site
+
+
+def inspect(page):
+    return page.evaluate('CF.inspect()')
+
+
+def force_result(page, win, hp):
+    page.evaluate("""([win, hp]) => {
+        testFight.ready = 0;
+        testFight.p.hp = win ? hp : 0;
+        testFight.e.hp = win ? 0 : 1000;
+        testFight.update(1 / 60);
+    }""", [win, hp])
+    page.wait_for_function("CF.inspect().mode === 'result'")
+
+
+def run_campaign(page):
+    assert button(page, 'REVANCHE / SUPER SANDIR').is_disabled()
+    page.locator('#nickname').fill('QA NATH')
+    button(page, 'INICIAR CAMPANHA').click()
+    button(page, 'ENTRAR NA ARENA').click()
+    force_result(page, True, 430)
+    button(page, 'PRÓXIMA BATALHA').click()
+    status = inspect(page)
+    assert status['checkpoint'] == 830 and status['stage'] == 1
+
+    button(page, 'ENTRAR NA ARENA').click()
+    force_result(page, False, 0)
+    button(page, 'TENTAR NOVAMENTE').click()
+    status = inspect(page)
+    assert status['combat']['player']['hp'] == 830
+    assert status['stage'] == 1 and status['run']['losses'] == 1
+    force_result(page, True, 780)
+    button(page, 'PRÓXIMA BATALHA').click()
+    status = inspect(page)
+    assert status['checkpoint'] == 1000 and status['stage'] == 2
+
+    button(page, 'ENTRAR NA ARENA').click()
+    force_result(page, True, 510)
+    button(page, 'VER RESULTADO FINAL').click()
+    status = inspect(page)
+    assert status['unlocked'] and status['run']['beaten'] == 3
+    assert page.evaluate("CF.storage.get('ranking', [])[0].name") == 'QA NATH'
+
+    button(page, 'SUPER SANDIR / REVANCHE').click()
+    button(page, 'ACEITAR DESAFIO').click()
+    button(page, 'ENTRAR NA ARENA').click()
+    status = inspect(page)
+    assert status['stage'] == 3 and status['combat']['enemy']['hp'] == 1450
+    force_result(page, True, 250)
+    button(page, 'VER RESULTADO FINAL').click()
+    button(page, 'RANKING').click()
+    assert page.get_by_text('QA NATH', exact=False).count() == 2
+    assert page.evaluate("CF.storage.get('ranking', []).length") == 2
+
+
+def verify_after_restart(page, address):
+    page.goto(address)
+    assert button(page, 'REVANCHE / SUPER SANDIR').is_enabled()
+    button(page, 'RANKING LOCAL').click()
+    assert page.get_by_text('QA NATH', exact=False).count() == 2
+    button(page, 'VOLTAR').click()
+    button(page, 'INICIAR CAMPANHA').click()
+    assert button(page, 'PULAR / LUTAR').is_enabled()
+
+
+if __name__ == '__main__':
+    with sync_playwright() as playwright, static_site() as address, TemporaryDirectory() as profile:
+        options = browser_options()
+        errors = []
+        browser = playwright.chromium.launch_persistent_context(profile, **options)
+        try:
+            page = browser.pages[0]
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.add_init_script(CAPTURE_FIGHT)
+            page.goto(address)
+            run_campaign(page)
+        finally:
+            browser.close()
+
+        browser = playwright.chromium.launch_persistent_context(profile, **options)
+        try:
+            page = browser.pages[0]
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            verify_after_restart(page, address)
+        finally:
+            browser.close()
+        assert not errors, errors
+        print(json.dumps({'campaign': '3 wins, defeat and retry, +400 HP capped at 1000',
+                          'rematch': 'initially locked, unlocked, 1450 HP, recorded separately',
+                          'storage': 'ranking, unlock and watched intro persisted across browser restart',
+                          'page_errors': errors}))
