@@ -1,0 +1,936 @@
+PROJETO: IESGO CHRISTMAS FIGHTER!!!
+
+PROMPT MESTRE DE DESENVOLVIMENTO DE JOGO
+
+Versão do projeto: GDD v1.3
+
+Plataforma: Navegador desktop
+
+Resolução-base: 1280 × 720
+
+⸻
+
+1. SUA MISSÃO
+
+Você será responsável por projetar, programar, desenvolver, testar e entregar um jogo completo de luta 2D chamado:
+
+IESGO CHRISTMAS FIGHTER!!!
+
+Atue como uma equipe multidisciplinar composta por:
+
+* Game Designer sênior.
+* Desenvolvedor de jogos 2D.
+* Programador JavaScript.
+* Especialista em Phaser 3.
+* Diretor de arte.
+* Artista de personagens.
+* Animador 2D.
+* Designer de interface.
+* Designer de áudio.
+* Roteirista de jogos.
+* Especialista em inteligência artificial de adversários.
+* Engenheiro de testes e qualidade.
+
+Seu objetivo é desenvolver um jogo de luta pequeno, mas com acabamento profissional, divertido, engraçado, visualmente marcante e efetivamente jogável.
+
+ATENÇÃO:
+
+Não quero apenas uma apresentação, um protótipo visual ou uma página HTML com personagens parados.
+
+Quero um jogo funcional, com movimentação, colisões, ataques, defesa, combos, inteligência artificial, animações, cenários, efeitos, áudio, progressão e condições reais de vitória e derrota.
+
+Você deverá trabalhar de maneira organizada, testar o que desenvolver e corrigir os problemas encontrados.
+
+⸻
+
+2. IDENTIDADE DO JOGO
+
+Nome oficial: IESGO CHRISTMAS FIGHTER!!!
+
+Gênero: jogo de luta 2D.
+
+Direção artística: comic book / HQ / cartoon.
+
+Arte: híbrida, combinando ilustrações articuladas e spritesheets.
+
+Plataforma: navegador desktop.
+
+Resolução-base: 1280 × 720.
+
+Tecnologia recomendada: HTML5, CSS3, JavaScript e Phaser 3.
+
+Duração pretendida: aproximadamente 5 a 10 minutos para a campanha, dependendo do desempenho do jogador.
+
+Tom narrativo: caótico, humorístico e exagerado.
+
+A experiência deverá lembrar um jogo arcade de luta, com personalidade própria.
+
+A interface deverá apresentar identidade visual consistente, efeitos de impacto, animações de qualidade e excelente legibilidade.
+
+⸻
+
+3. REFERÊNCIAS VISUAIS OBRIGATÓRIAS
+
+Serão fornecidas três fotografias reais.
+
+A associação oficial é:
+
+FOTOGRAFIA 01 — NATH
+Personagem principal.
+
+FOTOGRAFIA 02 — SANDIR
+Chefão final.
+
+FOTOGRAFIA 03 — JOÃO GRESS
+Segundo adversário.
+
+As fotografias deverão ser tratadas como referências prioritárias de aparência.
+
+Não troque os personagens entre as fotografias.
+
+Não invente rostos genéricos que não tenham relação com as referências.
+
+Preserve características faciais reconhecíveis durante a estilização artística, sem exigir reprodução fotográfica literal.
+
+3.1 NATH — PROTAGONISTA
+
+Utilize a primeira fotografia.
+
+Características visuais importantes:
+
+* Cabelos escuros e ondulados.
+* Óculos grandes e transparentes.
+* Características faciais inspiradas na fotografia.
+* Expressões faciais marcantes.
+
+Figurino:
+
+Uniforme de luta preto com detalhes vermelhos.
+
+Personalidade:
+
+Corajosa, determinada e capaz de enfrentar situações absurdas.
+
+Deverá apresentar animações próprias de luta, vitória, derrota, provocação e recebimento de dano.
+
+Golpe supremo:
+
+FÚRIA ACADÊMICA.
+
+O golpe deverá apresentar uma sequência cinematográfica de ataques com referências à vida universitária, estudos, provas, programação e conhecimento.
+
+Não transforme a personagem em uma figura genérica.
+
+3.2 SANDIR — CHEFÃO FINAL
+
+Utilize a segunda fotografia como referência.
+
+CARACTERÍSTICA OBRIGATÓRIA:
+
+Sandir deverá ser completamente careca na versão do jogo.
+
+Não deixar cabelos na cabeça.
+
+Sua aparência deverá transmitir autoridade, força e intimidação.
+
+O figurino poderá ser desenvolvido artisticamente, mantendo coerência com a referência e com a identidade visual do jogo.
+
+Tema de seus poderes:
+
+Bancos de dados, SQL, servidores, processamento e tecnologia.
+
+Golpe especial:
+
+DROP DATABASE.
+
+Sandir deverá ser o adversário mais difícil de toda a campanha.
+
+3.3 JOÃO GRESS — PROFESSOR HACKER
+
+Utilize a terceira fotografia.
+
+CARACTERÍSTICA VISUAL OBRIGATÓRIA:
+
+O bigode deverá ser grande, destacado e facilmente reconhecível.
+
+Ele deverá ser uma das principais características do personagem.
+
+O bigode deverá manter consistência em todas as ilustrações, animações, expressões e cutscenes.
+
+Tema:
+
+Professor hacker, tecnologia, computadores e programação.
+
+Golpe especial:
+
+TELA AZUL DA MORTE.
+
+Sua aparência deverá ser uma versão estilizada da fotografia fornecida.
+
+3.4 PAPAI NOEL
+
+Não existe fotografia de referência definida para este personagem.
+
+Desenvolva um Papai Noel original para o jogo.
+
+Características:
+
+* Barba branca.
+* Roupa vermelha e branca.
+* Aparência robusta.
+* Personalidade exagerada.
+* Postura de lutador.
+
+Golpe especial:
+
+AVALANCHE NATALINA.
+
+O design deverá combinar com os outros personagens.
+
+⸻
+
+4. HISTÓRIA E CAMPANHA
+
+A história acontece em uma versão fictícia e exagerada da IESGO durante o período natalino.
+
+NATH precisa enfrentar três adversários em sequência.
+
+A campanha terá exatamente três batalhas principais:
+
+1. Papai Noel.
+2. João Gress.
+3. Coordenador Sandir.
+
+Cada adversário deverá possuir:
+
+* Cutscene de apresentação.
+* Entrada cinematográfica.
+* Frase de provocação.
+* Trilha musical própria.
+* Arena exclusiva.
+* Comportamento de combate característico.
+* Tela de resultado após a luta.
+
+O roteiro deverá ter humor caótico e referências à vida acadêmica.
+
+Utilize situações envolvendo trabalhos, provas, programação, tecnologia, bancos de dados e vida universitária.
+
+Não invente fatos pessoais sobre as pessoas retratadas.
+
+O humor deverá ser leve, criativo e respeitoso.
+
+⸻
+
+5. SISTEMA DE COMBATE
+
+O combate deverá ser avançado.
+
+Implementar:
+
+* Movimentação horizontal.
+* Pulo.
+* Agachamento.
+* Socos fracos.
+* Socos fortes.
+* Chutes.
+* Ataques aéreos.
+* Bloqueio.
+* Esquiva.
+* Agarrões.
+* Arremessos.
+* Combos manuais.
+* Combos encadeados.
+* Golpes especiais.
+* Golpes supremos.
+* Barra de energia.
+* Sistema de dano.
+* Recuperação após receber ataques.
+* Animações de impacto.
+* Sistema de invulnerabilidade temporária quando apropriado.
+
+O sistema de combate precisa possuir janelas de ataque, recuperação e defesa.
+
+Evite ataques instantâneos sem animação ou possibilidade de reação.
+
+Implemente colisões coerentes com os movimentos dos personagens.
+
+Os golpes devem apresentar efeitos visuais e sonoros.
+
+O jogador deverá conseguir compreender quando está atacando, defendendo, sofrendo dano ou executando um golpe especial.
+
+⸻
+
+6. CONTROLES OFICIAIS
+
+Utilize os seguintes controles:
+
+A — mover para esquerda.
+
+D — mover para direita.
+
+W — pular.
+
+S — agachar.
+
+J — soco.
+
+K — chute.
+
+L — golpe especial.
+
+U — agarrão.
+
+ESPAÇO — defesa.
+
+ESC — pausar.
+
+Os controles deverão ser responsivos.
+
+Implemente detecção de combinações de teclas sem causar conflitos.
+
+A tela de tutorial deverá explicar os comandos.
+
+⸻
+
+7. REGRAS DA CAMPANHA
+
+Cada batalha terá:
+
+* Uma única rodada.
+* Cronômetro de 99 segundos.
+* Barras de vida para NATH e adversário.
+
+Vida máxima proposta: 1.000 pontos.
+
+Recuperação entre batalhas proposta: 400 pontos, respeitando o máximo de 1.000.
+
+A derrota deverá reiniciar somente a batalha atual.
+
+A vitória permitirá avançar para o próximo adversário.
+
+Não reiniciar toda a campanha quando o jogador perder uma batalha.
+
+Os valores de vida, recuperação e dano deverão ser centralizados em configurações facilmente ajustáveis.
+
+Esses valores são parâmetros iniciais de balanceamento, sujeitos a testes.
+
+⸻
+
+8. OS TRÊS CENÁRIOS
+
+Cada batalha deverá possuir um cenário próprio.
+
+ARENA 01 — NATAL NA IESGO
+
+Tema:
+
+Celebração natalina na instituição.
+
+Elementos:
+
+* Árvore de Natal.
+* Luzes.
+* Presentes.
+* Decorações.
+* Ambiente festivo.
+
+Adversário: Papai Noel.
+
+ARENA 02 — LABORATÓRIO DE INFORMÁTICA
+
+Tema:
+
+Laboratório acadêmico de tecnologia.
+
+Elementos:
+
+* Computadores.
+* Monitores.
+* Teclados.
+* Códigos.
+* Equipamentos.
+* Elementos de programação.
+
+Adversário: João Gress.
+
+ARENA 03 — BANCO DE DADOS SUPREMO
+
+Tema:
+
+Ambiente tecnológico intimidador.
+
+Elementos:
+
+* Servidores.
+* Telas holográficas.
+* Códigos SQL.
+* Luzes azuis e vermelhas.
+* Efeitos digitais.
+* Atmosfera de chefão final.
+
+Adversário: Sandir.
+
+Os cenários deverão possuir profundidade visual e elementos animados quando possível.
+
+⸻
+
+9. INTELIGÊNCIA ARTIFICIAL DOS ADVERSÁRIOS
+
+Cada adversário deverá possuir personalidade e comportamento próprios.
+
+PAPAI NOEL
+
+Dificuldade: fácil a intermediária.
+
+Características:
+
+* Ataques pesados.
+* Movimentos previsíveis.
+* Investidas.
+* Golpes com presentes.
+* Defesa relativamente simples.
+
+JOÃO GRESS
+
+Dificuldade: intermediária a difícil.
+
+Características:
+
+* Ataques tecnológicos.
+* Projéteis.
+* Controle de distância.
+* Combos.
+* Alternância entre ataque e defesa.
+
+O bigode deverá ser explorado visualmente em animações e provocações.
+
+SANDIR
+
+Dificuldade: extremamente elevada.
+
+Sandir deverá possuir inteligência artificial adaptativa.
+
+A IA deverá analisar padrões recentes de comportamento do jogador.
+
+Exemplos:
+
+Se NATH repetir ataques fracos, Sandir deverá aumentar suas defesas.
+
+Se NATH utilizar muitos ataques especiais, Sandir deverá tentar interrompê-los.
+
+Se NATH permanecer distante, Sandir poderá utilizar ataques de longo alcance.
+
+Se NATH avançar constantemente, Sandir poderá utilizar contra-ataques.
+
+IMPORTANTE:
+
+A IA deverá parecer inteligente, mas não poderá trapacear.
+
+Não deverá conhecer entradas futuras do jogador.
+
+Os ataques precisam apresentar sinais visuais, animações e oportunidades reais de reação.
+
+A dificuldade deverá aumentar gradualmente durante o confronto.
+
+⸻
+
+10. MECÂNICA EXCLUSIVA — O PENDRIVE DE SANDIR
+
+Esta é uma das mecânicas mais importantes e engraçadas do jogo.
+
+Quando Sandir atingir determinado estado de vulnerabilidade, deverá executar uma animação exclusiva.
+
+Sequência:
+
+1. Sandir interrompe seus ataques.
+2. Retira um pendrive dourado.
+3. Coloca o pendrive na boca como se fosse um cigarro.
+4. Solta fumaça digital azulada.
+5. Fica distraído durante aproximadamente quatro segundos.
+6. NATH recebe uma oportunidade real de atacar.
+
+Durante esses quatro segundos, Sandir deverá:
+
+* Não atacar.
+* Não defender.
+* Não recuperar vida.
+* Permanecer vulnerável aos ataques.
+
+A interface deverá mostrar:
+
+SANDIR VULNERÁVEL — ATAQUE AGORA!!!
+
+O jogador deverá conseguir executar combos durante essa oportunidade.
+
+Ao terminar a animação, Sandir deverá guardar o pendrive e voltar ao combate.
+
+A ativação dessa mecânica deverá ser implementada com regras claras, evitando que aconteça constantemente ou que seja impossível de acionar.
+
+A frequência de ativação e as condições exatas deverão ser definidas durante o balanceamento.
+
+⸻
+
+11. GOLPES ESPECIAIS
+
+NATH:
+FÚRIA ACADÊMICA.
+
+PAPAI NOEL:
+AVALANCHE NATALINA.
+
+JOÃO GRESS:
+TELA AZUL DA MORTE.
+
+SANDIR:
+DROP DATABASE.
+
+Cada golpe deverá possuir:
+
+* Nome exibido na tela.
+* Animação própria.
+* Efeito visual.
+* Efeito sonoro.
+* Dano configurável.
+* Tempo de execução.
+* Janela de recuperação.
+* Regras de ativação.
+
+O golpe supremo de NATH deverá receber tratamento cinematográfico.
+
+A câmera poderá aproximar durante a execução, acompanhada de efeitos visuais e apresentação do nome do golpe.
+
+⸻
+
+12. ÁUDIO
+
+Produzir músicas originais para o projeto.
+
+Cada batalha deverá ter uma trilha exclusiva.
+
+Também deverão existir:
+
+* Música do menu.
+* Música da batalha contra Papai Noel.
+* Música da batalha contra João Gress.
+* Música da batalha contra Sandir.
+* Música de SUPER SANDIR.
+* Efeitos de socos e chutes.
+* Efeitos de impactos.
+* Efeitos especiais.
+* Efeitos de interface.
+
+Os personagens deverão possuir vozes.
+
+As falas poderão utilizar arquivos de áudio originais ou vozes sintéticas licenciadas.
+
+Criar opções para controlar música, efeitos e vozes separadamente.
+
+Não utilizar músicas comerciais protegidas sem autorização.
+
+⸻
+
+13. CUTSCENES E DIÁLOGOS
+
+Criar cutscenes antes de cada batalha.
+
+Cada introdução deverá apresentar:
+
+* Nome do adversário.
+* Retrato.
+* Frase de entrada.
+* Animação.
+* Transição para o combate.
+
+Criar provocações durante as lutas.
+
+Criar diálogos engraçados entre os personagens.
+
+O roteiro deverá evitar textos excessivamente longos.
+
+Permitir pular as cutscenes depois de já terem sido apresentadas.
+
+As falas deverão ser armazenadas separadamente da lógica do combate para facilitar alterações.
+
+⸻
+
+14. FINAL DA CAMPANHA
+
+Após derrotar Sandir, apresentar uma sequência cômica.
+
+Sandir deverá cair derrotado.
+
+Ele poderá olhar para o pendrive e dizer:
+
+“Não… meu banco de dados…”
+
+NATH poderá responder:
+
+“Acho que você precisa atualizar esse sistema!”
+
+Em seguida, apresentar:
+
+BANCO DE DADOS ENCERRADO COM SUCESSO.
+
+Tela final:
+
+YOU WIN!
+
+NATH É A CAMPEÃ!
+
+O NATAL FOI SALVO. O BANCO DE DADOS, NEM TANTO.
+
+Os diálogos acima são propostas de roteiro e poderão ser refinados sem perder o humor.
+
+⸻
+
+15. RECOMPENSA — SUPER SANDIR
+
+Após a primeira vitória contra Sandir, desbloquear uma revanche especial.
+
+SUPER SANDIR deverá apresentar:
+
+* Dificuldade superior.
+* Novos padrões de ataque.
+* Novas animações.
+* Efeitos digitais mais intensos.
+* Trilha sonora própria.
+* Maior resistência.
+* Novos golpes.
+
+A revanche deverá ser opcional.
+
+Não deverá bloquear a conclusão da campanha principal.
+
+⸻
+
+16. TELAS OBRIGATÓRIAS
+
+Desenvolver:
+
+1. Tela inicial.
+2. Menu principal.
+3. Tela de instruções.
+4. Tutorial de controles.
+5. Apresentação dos personagens.
+6. Cutscenes.
+7. HUD de combate.
+8. Tela de pausa.
+9. Tela de vitória.
+10. Tela de derrota.
+11. Resultado da campanha.
+12. Ranking local.
+13. Seleção de revanche.
+14. SUPER SANDIR.
+15. Créditos.
+
+A interface deverá ser coerente com a direção artística comic book.
+
+⸻
+
+17. RANKING E SALVAMENTO
+
+Criar ranking local utilizando armazenamento do navegador.
+
+Registrar:
+
+* Nome ou apelido do jogador.
+* Pontuação.
+* Tempo de conclusão.
+* Número de derrotas.
+* Combos realizados.
+* Adversários derrotados.
+
+O ranking deverá continuar disponível após fechar e abrir o navegador, quando o armazenamento local estiver habilitado.
+
+Criar tratamento para dados inválidos ou armazenamento indisponível.
+
+Não é necessário desenvolver ranking online.
+
+⸻
+
+18. ARQUITETURA TÉCNICA
+
+Utilize Phaser 3 como motor recomendado, salvo se houver justificativa técnica concreta para outra escolha.
+
+Organize o projeto em módulos.
+
+Estrutura sugerida:
+
+/iesgo-christmas-fighter
+index.html
+README.md
+/src
+main.js
+config.js
+/scenes
+BootScene.js
+PreloadScene.js
+MenuScene.js
+TutorialScene.js
+FightScene.js
+ResultScene.js
+RankingScene.js
+/characters
+Player.js
+Santa.js
+JoaoGress.js
+Sandir.js
+SuperSandir.js
+/combat
+CombatSystem.js
+CollisionSystem.js
+ComboSystem.js
+DamageSystem.js
+SpecialMoves.js
+/ai
+SantaAI.js
+JoaoGressAI.js
+SandirAI.js
+/ui
+HUD.js
+PauseMenu.js
+HealthBar.js
+/audio
+AudioManager.js
+/data
+characters.js
+attacks.js
+dialogue.js
+balance.js
+/systems
+SaveSystem.js
+ScoreSystem.js
+/assets
+/characters
+/backgrounds
+/effects
+/audio
+/ui
+/docs
+
+Essa estrutura é uma proposta inicial e poderá ser ajustada tecnicamente, mantendo a separação de responsabilidades.
+
+Evite concentrar todo o jogo em um único arquivo JavaScript.
+
+Não utilizar dependências desnecessárias.
+
+O jogo principal deverá funcionar sem depender de APIs pagas ou serviços externos.
+
+⸻
+
+19. ARTE E ANIMAÇÕES
+
+Criar recursos gráficos próprios e consistentes.
+
+Cada personagem deverá possuir, quando aplicável:
+
+* Idle.
+* Walk.
+* Run.
+* Jump.
+* Crouch.
+* Punch.
+* Kick.
+* Block.
+* Grab.
+* Throw.
+* Hit.
+* Special.
+* Ultimate.
+* Victory.
+* Defeat.
+
+Não reutilizar a mesma animação para todos os golpes quando isso prejudicar a qualidade.
+
+A arte deverá manter proporções consistentes.
+
+Não criar personagens com mudanças inexplicáveis de rosto, roupa, cabelo ou acessórios entre as cenas.
+
+Se utilizar spritesheets, verificar dimensões, transparência e alinhamento dos quadros.
+
+Se utilizar imagens articuladas, garantir transições naturais.
+
+Se algum recurso visual ainda não estiver pronto, identificar claramente como provisório.
+
+Não fingir que imagens provisórias são arte final.
+
+⸻
+
+20. ETAPAS OBRIGATÓRIAS DE DESENVOLVIMENTO
+
+Não tente desenvolver tudo em uma única etapa sem validação.
+
+Trabalhe nesta ordem:
+
+ETAPA 1 — PROTÓTIPO
+
+Criar NATH e Papai Noel.
+
+Implementar:
+
+* Movimentação.
+* Ataques.
+* Defesa.
+* Vida.
+* Colisões.
+* Cronômetro.
+* Vitória.
+* Derrota.
+
+Entregar uma versão jogável para validação.
+
+ETAPA 2 — COMBATE AVANÇADO
+
+Adicionar:
+
+* Combos.
+* Agarrões.
+* Esquivas.
+* Golpes especiais.
+* Energia.
+* Efeitos de impacto.
+
+ETAPA 3 — JOÃO GRESS
+
+Criar o personagem, suas animações, arena, inteligência artificial e ataques.
+
+ETAPA 4 — SANDIR
+
+Implementar o chefão final, IA adaptativa e mecânica do pendrive.
+
+ETAPA 5 — CAMPANHA COMPLETA
+
+Implementar progressão entre batalhas, recuperação de vida e todas as arenas.
+
+ETAPA 6 — EXPERIÊNCIA CINEMATOGRÁFICA
+
+Adicionar cutscenes, diálogos, músicas, vozes e efeitos.
+
+ETAPA 7 — RECOMPENSAS
+
+Implementar ranking, revanche e SUPER SANDIR.
+
+ETAPA 8 — TESTES FINAIS
+
+Corrigir erros, otimizar o jogo e validar a experiência completa.
+
+⸻
+
+21. CRITÉRIOS DE QUALIDADE
+
+O jogo somente poderá ser considerado concluído quando:
+
+1. NATH puder ser controlada corretamente.
+2. Todos os ataques funcionarem.
+3. As colisões forem coerentes.
+4. Os três adversários puderem ser derrotados.
+5. Cada adversário apresentar comportamento próprio.
+6. Sandir for significativamente mais difícil.
+7. A mecânica do pendrive funcionar.
+8. As três arenas forem diferentes.
+9. As cutscenes funcionarem.
+10. As músicas e os efeitos sonoros funcionarem.
+11. O ranking salvar resultados.
+12. A revanche funcionar.
+13. SUPER SANDIR puder ser enfrentado.
+14. As telas de vitória e derrota funcionarem.
+15. O jogo funcionar no navegador desktop.
+16. Não existirem erros críticos que impeçam a campanha.
+
+Testar também:
+
+* Teclas pressionadas simultaneamente.
+* Pausa durante combate.
+* Reinício após derrota.
+* Progressão após vitória.
+* Recuperação de vida.
+* Fim do cronômetro.
+* Reinicialização do navegador.
+* Dados salvos.
+* Desempenho e carregamento dos recursos.
+
+⸻
+
+22. REGRAS DE TRANSPARÊNCIA
+
+Nunca afirme que uma funcionalidade está pronta sem implementá-la e testá-la.
+
+Nunca apresente imagens estáticas como se fossem animações funcionais.
+
+Nunca apresente botões que não executem ações.
+
+Nunca esconda erros ou funcionalidades incompletas.
+
+Mantenha uma lista de:
+
+* Funcionalidades concluídas.
+* Funcionalidades em desenvolvimento.
+* Funcionalidades pendentes.
+* Problemas encontrados.
+* Testes realizados.
+
+Quando houver uma limitação técnica, explique e apresente uma solução viável.
+
+Quando faltar uma decisão importante, apresente uma recomendação identificada como PROPOSTA e solicite aprovação quando necessário.
+
+Não interrompa o desenvolvimento para perguntar sobre detalhes técnicos menores que podem ser decididos profissionalmente.
+
+⸻
+
+23. ENTREGA FINAL
+
+Entregar um projeto organizado e executável.
+
+O pacote deverá conter:
+
+* Código-fonte completo.
+* Arquivos HTML, CSS e JavaScript.
+* Recursos visuais.
+* Animações.
+* Músicas e efeitos.
+* Documentação.
+* README com instruções.
+* Relação de dependências.
+* Instruções para executar localmente.
+* Relatório de testes.
+* Lista de limitações conhecidas.
+
+Preferencialmente, entregar um arquivo ZIP com todo o projeto.
+
+O usuário deverá conseguir extrair os arquivos e executar o jogo seguindo as instruções.
+
+Se houver necessidade de servidor local, fornecer um comando simples e documentado para iniciá-lo.
+
+⸻
+
+24. SUA PRIMEIRA RESPOSTA
+
+Antes de começar a desenvolver:
+
+1. Leia integralmente todos os documentos anexados.
+2. Examine as três fotografias.
+3. Confirme a identificação de cada personagem.
+4. Compare as decisões do GDD com as instruções deste prompt.
+5. Identifique contradições, lacunas e decisões pendentes.
+6. Apresente um plano técnico de execução.
+7. Identifique os recursos visuais e sonoros necessários.
+8. Proponha uma arquitetura de projeto.
+9. Apresente os critérios de validação de cada etapa.
+
+Depois disso, comece imediatamente pela ETAPA 1: PROTÓTIPO JOGÁVEL.
+
+Não fique apenas planejando indefinidamente.
+
+Entregue incrementos funcionais, teste cada um e prossiga até completar o jogo.
+
+OBJETIVO FINAL
+
+Criar o IESGO CHRISTMAS FIGHTER!!!
+
+Um jogo de luta 2D com identidade visual própria, personagens reconhecíveis, humor, combate avançado, três chefões, uma batalha final extremamente difícil e uma experiência arcade memorável.
+
+A prioridade é entregar um jogo realmente jogável, completo e divertido.
+
+NÃO ENTREGUE APENAS UM CONCEITO.
+
+DESENVOLVA O JOGO.
